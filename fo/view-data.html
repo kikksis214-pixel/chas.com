@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View data.txt - Educational</title>
+    <style>
+        pre {
+            background: #f5f5f5;
+            padding: 15px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Content of data.txt (Simulated)</h1>
+    <pre id="file-content">Loading...</pre>
+    <button onclick="refreshData()">Refresh</button>
+    <button onclick="clearData()">Clear File</button>
+    <button onclick="downloadData()">Download as data.txt</button>
+    
+    <script>
+        function loadFileContent() {
+            const content = localStorage.getItem('data.txt') || 'File is empty';
+            document.getElementById('file-content').textContent = content;
+        }
+        
+        function refreshData() {
+            loadFileContent();
+        }
+        
+        function clearData() {
+            localStorage.removeItem('data.txt');
+            loadFileContent();
+        }
+        
+        function downloadData() {
+            const content = localStorage.getItem('data.txt') || '';
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        // Load data when page opens
+        loadFileContent();
+    </script>
+</body>
+</html>
